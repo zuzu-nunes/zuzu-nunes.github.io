@@ -348,15 +348,17 @@ const ME = {
       <div class="card project">
         <span class="badge live">Built</span>
         <h3>Fantasy Basketball Assistant</h3>
-        <p>A Python app that connects to my ESPN fantasy league and combines it with official NBA
-           stats to give draft, trade, and waiver advice.</p>
+        <div class="meta">Personal project · built with an AI coding agent (Claude Code)</div>
+        <p>A Python app for my ESPN fantasy league that answers the daily questions: who to start,
+           who to pick up, and whether a trade is fair.</p>
         <ul class="points">
-          <li>Pulls league data from the ESPN API and player stats from the NBA API</li>
-          <li>Stores league history in a SQLite database</li>
-          <li>Browser interface plus a command-line tool</li>
-          <li>Automated tests; API credentials kept in a private .env file, never committed to Git</li>
+          <li>Start/sit optimizer that builds the best legal lineup each day and lists the exact moves to make on ESPN</li>
+          <li>Trade scoring for both sides, plus accept and veto estimates; waiver rankings by roster need</li>
+          <li>Web crawler that checks ESPN's NBA injury report and flags what changed since the last run</li>
+          <li>ESPN + NBA APIs, SQLite history, 127 automated tests</li>
+          <li>Secrets kept in a private .env file; repo history scanned to confirm none were ever committed</li>
         </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">REST APIs</span><span class="tag">pytest</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">REST APIs</span><span class="tag">Web scraping</span><span class="tag">SQLite</span><span class="tag">pytest</span></div>
       </div>
     </div>
     <div class="card project wide" style="margin-top:16px">
