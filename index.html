@@ -300,19 +300,97 @@ const ME = {
 
   <section id="projects">
     <h2><em>ls</em> projects/</h2>
+    <p class="meta" style="margin-bottom:18px">How I build: AI-assisted development with Claude Code. I plan the features, make the
+       design and security decisions, review and test the work, and ship it through code review with my supervisor.</p>
+    <div class="subhead">work: internal tools for my school district's IT department</div>
     <div class="card project featured">
       <span class="badge live">In production · used daily</span>
       <h3>Facilities Maintenance Ticketing System</h3>
-      <div class="meta">Work project · internal tool, code is private</div>
+      <div class="meta">Work project · AI-assisted development · code is private</div>
       <p>A ServiceNow-style work-order board for a school district's buildings &amp; grounds and custodial
          teams, built to replace a paid commercial maintenance platform.</p>
       <ul class="points">
-        <li>Staff submit maintenance requests; facilities and custodial teams track and resolve them on a shared board</li>
-        <li>Live in production with end users relying on it every day</li>
-        <li>My role: maintain and update the Python codebase, troubleshoot and fix issues, and support the staff who use it daily</li>
+        <li>Live in production: staff submit maintenance requests, and facilities and custodial teams track and resolve them on a shared board</li>
+        <li>Contribute features and fixes issue by issue, with feature branches, pull requests and supervisor code review</li>
+        <li>Built a supervisor "hold queue", user-management edit controls, and staff-assignment fixes</li>
+        <li>Fixed security review findings: session timeouts and renewal, hashed session tokens, and security regression tests</li>
+        <li>Helped move off a paid third-party form service (Jotform) onto the app's own forms, and planned a move to the district's own Cloudflare account within free-plan limits (query budgets, batched imports)</li>
+        <li>Wrote the switchover checklist and the announcements to staff</li>
       </ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Production support</span><span class="tag">Ticketing / ITSM</span></div>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Cloudflare Workers</span><span class="tag">Cloudflare D1</span><span class="tag">Session security</span><span class="tag">Ticketing / ITSM</span></div>
     </div>
+    <div class="card project wide">
+      <span class="badge live">In production · since November 2026</span>
+      <h3>iPad Kiosk Document Scanning</h3>
+      <div class="meta">Work project · AI-assisted development · code is private</div>
+      <p>A student scans a document at an iPad kiosk, and the PDF lands on their MacBook after they type
+         a 4-digit pairing code. No logins needed. I built the web app and the cloud back end.</p>
+      <ul class="points">
+        <li>Cloud back end on Cloudflare Workers, Durable Objects and R2 storage</li>
+        <li>Real-time delivery to the laptop with server-sent events</li>
+        <li>Security: token-based kiosk authentication and rate limiting on pairing codes</li>
+        <li>Built against a written API contract with a teammate who wrote the native iPad app</li>
+        <li>Automated tests, deployed to production in November 2026</li>
+      </ul>
+      <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">Durable Objects</span><span class="tag">R2</span><span class="tag">Server-sent events</span><span class="tag">Rate limiting</span><span class="tag">API design</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card project">
+        <span class="badge soon">In development</span>
+        <h3>Loaner Laptop Sign-In</h3>
+        <div class="meta">Work project · AI-assisted development · native iPad app</div>
+        <p>A native iPad kiosk where students sign in when they borrow a loaner laptop, with a staff dashboard behind it.</p>
+        <ul class="points">
+          <li>Checks each entry as it's typed, and works offline: saves on the iPad and sends later</li>
+          <li>Passcode-protected staff settings screen</li>
+          <li>Cloudflare Worker + D1 back end with a password-protected staff dashboard and Excel (CSV) export</li>
+          <li>Hardened against common web attacks: login lockout, signed cookies, safe page output, and blocking formulas in Excel exports (CSV injection)</li>
+          <li>No secrets in the code: settings live in the iPad Keychain and in server secrets</li>
+        </ul>
+        <div class="tags"><span class="tag">Swift / SwiftUI</span><span class="tag">Offline-first</span><span class="tag">Cloudflare D1</span><span class="tag">Keychain</span><span class="tag">Web security</span></div>
+      </div>
+      <div class="card project">
+        <span class="badge soon">In development</span>
+        <h3>IT Knowledge Base</h3>
+        <div class="meta">Personal project for my IT team · AI-assisted development</div>
+        <p>A team knowledge-base web app built from the ground up: reading pages, search, editing with version history, sign-in, and dark mode.</p>
+        <ul class="points">
+          <li>Sign-in through Cloudflare Access instead of storing passwords</li>
+          <li>Version history on every edit</li>
+          <li>390+ automated tests kept passing</li>
+          <li>Every feature tracked as a GitHub issue and merged through a pull request</li>
+        </ul>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">SQLite / D1</span><span class="tag">Cloudflare Workers</span><span class="tag">Cloudflare Access</span><span class="tag">Automated testing</span></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card project">
+        <span class="badge live">Built</span>
+        <h3>Camera Checkout</h3>
+        <div class="meta">Work project · AI-assisted development</div>
+        <p>Replaces paper and Jotform sign-out for a photography class's 15 cameras.</p>
+        <ul class="points">
+          <li>QR codes to borrow and return</li>
+          <li>One camera per student</li>
+          <li>Overdue reminders</li>
+          <li>Stress tested before rollout</li>
+        </ul>
+        <div class="tags"><span class="tag">Web app</span><span class="tag">QR codes</span><span class="tag">Asset tracking</span></div>
+      </div>
+      <div class="card project">
+        <span class="badge soon">Designed</span>
+        <h3>Course Approval Email Automation</h3>
+        <div class="meta">Work project · Microsoft Power Automate</div>
+        <p>Scheduled flows that read an Excel report and send course-approval and reflection emails.</p>
+        <ul class="points">
+          <li>Runs on a schedule straight from the Excel report</li>
+          <li>Human in the loop: an admin approves or rejects before anything is sent</li>
+        </ul>
+        <div class="tags"><span class="tag">Power Automate</span><span class="tag">Microsoft 365</span><span class="tag">Excel</span><span class="tag">Workflow automation</span></div>
+      </div>
+    </div>
+
+    <div class="subhead">personal projects</div>
     <div class="card project wide">
       <span class="badge live">Built · in daily use</span>
       <h3>Job Application Tracker with Read-Only Gmail Sync</h3>
@@ -466,7 +544,9 @@ const ME = {
         <ul class="points">
           <li>Manage a fleet of 600 company Macs through Mosyle MDM (certified): enroll new devices, deploy apps and OS updates, and handle security policy exemptions for users and devices</li>
           <li>Manage Active Directory groups to control software access and licensing (Adobe, Bluebook)</li>
-          <li>Maintain and update the Python code behind a facilities maintenance ticketing system used daily by buildings &amp; grounds and custodial staff</li>
+          <li>Build internal web and iPad apps and automations for the district IT department (Fall 2026 – present), shipped through pull requests and supervisor code review</li>
+          <li>Contribute features and security fixes to the facilities maintenance ticketing system used daily by buildings &amp; grounds and custodial staff</li>
+          <li>Wrote a plain-language staff offboarding guide and code-commenting standards for the team</li>
           <li>Plan and carry out technology setups for exams and testing, including digital exams on Bluebook</li>
           <li>Support teachers and staff with classroom technology, hardware, software, and account issues</li>
           <li>Troubleshoot, document, and resolve support tickets; set up and maintain workstations</li>
@@ -504,6 +584,12 @@ const ME = {
         <div class="meta" data-me="college"></div>
         <p>May 2023</p>
       </div>
+      <div class="card">
+        <span class="badge live">Completed</span>
+        <h3>Cisco SRWE Skills Assessment</h3>
+        <div class="meta">Switching, Routing &amp; Wireless Essentials</div>
+        <p>Completed on physical lab equipment, December 2026</p>
+      </div>
     </div>
   </section>
 
@@ -512,11 +598,15 @@ const ME = {
     <div class="skills">
       <div class="card">
         <h3>cloud &amp; infrastructure</h3>
-        <div class="tags"><span class="tag">AWS</span><span class="tag">IAM</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">AWS CLI</span><span class="tag">Terraform (learning)</span></div>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">IAM</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">AWS CLI</span><span class="tag">Cloudflare Workers</span><span class="tag">Durable Objects</span><span class="tag">R2</span><span class="tag">Cloudflare Access</span><span class="tag">Terraform (learning)</span></div>
+      </div>
+      <div class="card">
+        <h3>networking</h3>
+        <div class="tags"><span class="tag">Cisco IOS</span><span class="tag">Switching</span><span class="tag">Routing</span><span class="tag">Wireless</span><span class="tag">Packet Tracer</span></div>
       </div>
       <div class="card">
         <h3>endpoint &amp; identity</h3>
-        <div class="tags"><span class="tag">Mosyle MDM</span><span class="tag">Apple device management</span><span class="tag">Device enrollment</span><span class="tag">Patch management</span><span class="tag">Active Directory</span><span class="tag">Group-based access</span><span class="tag">License management</span></div>
+        <div class="tags"><span class="tag">Mosyle MDM</span><span class="tag">Apple device management</span><span class="tag">Microsoft 365</span><span class="tag">Power Automate</span><span class="tag">Device enrollment</span><span class="tag">Patch management</span><span class="tag">Active Directory</span><span class="tag">Group-based access</span><span class="tag">License management</span></div>
       </div>
       <div class="card">
         <h3>backup &amp; recovery</h3>
@@ -524,7 +614,7 @@ const ME = {
       </div>
       <div class="card">
         <h3>development</h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQLite</span><span class="tag">Git</span><span class="tag">REST APIs</span></div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Swift / SwiftUI</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">SQL (SQLite, D1)</span><span class="tag">Git / GitHub (PRs, code review)</span><span class="tag">Automated testing</span><span class="tag">REST APIs</span><span class="tag">Web security basics</span><span class="tag">AI-assisted development</span></div>
       </div>
       <div class="card">
         <h3>it support</h3>
