@@ -142,9 +142,29 @@ const ME = {
   }
 
   .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
     margin: 0 0 24px;
   }
+  .stats-label { font-family: var(--mono); font-size: 13px; color: var(--dim); margin: 0 0 10px; }
+  .stats-label b { color: var(--green); font-weight: 500; }
+
+  /* ---------- architecture diagram ---------- */
+  .arch { margin: 18px 0 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 10px 8px; }
+  .arch-title { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0 8px 6px; }
+  .arch svg { display: block; width: 100%; height: auto; }
+  .arch svg text { font-family: var(--mono); }
+  .arch .box { fill: var(--surface-2); stroke: var(--green); stroke-width: 1.5; }
+  .arch .box.theirs { stroke: var(--dim); stroke-dasharray: 5 4; }
+  .arch .t1 { fill: #fff; font-size: 15px; font-weight: 700; }
+  .arch .t2 { fill: var(--muted); font-size: 12.5px; }
+  .arch .lbl { fill: var(--cyan); font-size: 12.5px; }
+  .arch .wire { stroke: var(--green); stroke-width: 1.5; fill: none; }
+  .arch .wire.soft { stroke: var(--dim); stroke-dasharray: 4 4; }
+  .arch .flow { stroke: var(--green); stroke-width: 2.5; fill: none; stroke-dasharray: 3 14; stroke-linecap: round; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -17; } }
+  .arch-legend { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 6px 8px 4px; }
+  .arch-legend i { display: inline-block; width: 18px; height: 10px; border: 1.5px solid var(--green); border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .arch-legend i.theirs { border-color: var(--dim); border-style: dashed; }
   .stat {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 10px; padding: 16px 18px;
@@ -226,9 +246,13 @@ const ME = {
     nav .brand span { display: none; }
     nav .links { gap: 14px; font-size: 13px; }
     nav .links a::before { content: none; }
+    .arch { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .arch svg { min-width: 620px; }
+    .arch-title::after { content: "  (swipe →)"; color: var(--dim); }
   }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
+    .arch .flow { animation: none; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -274,10 +298,13 @@ const ME = {
     <img class="photo" data-photo alt="Photo of Marcos D Nunes">
   </header>
 
+  <p class="stats-label"><b>$</b> cat highlights.txt</p>
   <div class="stats">
-    <div class="stat"><b>600</b><span>Macs managed via MDM</span></div>
+    <div class="stat"><b>2</b><span>apps I work on, in production at a school district</span></div>
+    <div class="stat"><b>390+</b><span>automated tests kept passing on one app</span></div>
+    <div class="stat"><b>600</b><span>Macs managed through Mosyle MDM</span></div>
     <div class="stat"><b>3 yrs</b><span>hands-on IT support</span></div>
-    <div class="stat"><b>4</b><span>apps built or maintained</span></div>
+    <div class="stat"><b>SRWE</b><span>Cisco skills assessment, on real lab gear</span></div>
     <div class="stat"><b>B.S.</b><span>Cybersecurity</span></div>
   </div>
 
@@ -332,6 +359,47 @@ const ME = {
         <li>Built against a written API contract with a teammate who wrote the native iPad app</li>
         <li>Automated tests, deployed to production in November 2026</li>
       </ul>
+      <figure class="arch" aria-label="Architecture diagram: the iPad kiosk uploads the scanned PDF with a kiosk token to a Cloudflare Worker. The Worker matches the 4-digit pairing code in a Durable Object, stores the PDF in R2, and pushes it live to the student's MacBook over server-sent events.">
+        <figcaption class="arch-title">// how a scan gets to a student's laptop</figcaption>
+        <svg viewBox="0 0 760 295" aria-hidden="true">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#3df58b"/>
+            </marker>
+          </defs>
+          <!-- pairing code (student, no logins) -->
+          <path class="wire soft" d="M85,60 Q380,-10 675,60"/>
+          <text class="lbl" x="380" y="48" text-anchor="middle">4-digit pairing code · no logins</text>
+          <!-- wires -->
+          <path class="wire" d="M160,95 L303,95" marker-end="url(#arrow)"/>
+          <path class="wire" d="M455,95 L598,95" marker-end="url(#arrow)"/>
+          <path class="wire" d="M350,130 L292,213" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <path class="wire" d="M410,130 L468,213" marker-end="url(#arrow)"/>
+          <path class="flow" d="M160,95 L305,95"/>
+          <path class="flow" d="M455,95 L600,95"/>
+          <text class="lbl" x="232" y="84" text-anchor="middle">PDF + kiosk token</text>
+          <text class="lbl" x="527" y="84" text-anchor="middle">live push (SSE)</text>
+          <text class="lbl" x="312" y="178" text-anchor="end">match code</text>
+          <text class="lbl" x="448" y="178">store PDF</text>
+          <!-- boxes -->
+          <rect class="box theirs" x="10" y="60" width="150" height="70" rx="8"/>
+          <text class="t1" x="85" y="90" text-anchor="middle">iPad kiosk</text>
+          <text class="t2" x="85" y="112" text-anchor="middle">native app · scans</text>
+          <rect class="box" x="305" y="60" width="150" height="70" rx="8"/>
+          <text class="t1" x="380" y="90" text-anchor="middle">CF Worker</text>
+          <text class="t2" x="380" y="112" text-anchor="middle">API · rate limits</text>
+          <rect class="box" x="600" y="60" width="150" height="70" rx="8"/>
+          <text class="t1" x="675" y="90" text-anchor="middle">Student Mac</text>
+          <text class="t2" x="675" y="112" text-anchor="middle">web app</text>
+          <rect class="box" x="215" y="215" width="150" height="66" rx="8"/>
+          <text class="t1" x="290" y="243" text-anchor="middle">Durable Obj.</text>
+          <text class="t2" x="290" y="264" text-anchor="middle">pairing session</text>
+          <rect class="box" x="395" y="215" width="150" height="66" rx="8"/>
+          <text class="t1" x="470" y="243" text-anchor="middle">R2 storage</text>
+          <text class="t2" x="470" y="264" text-anchor="middle">PDF files</text>
+        </svg>
+        <div class="arch-legend"><span><i></i>I built it</span><span><i class="theirs"></i>teammate built it</span><span>CF = Cloudflare</span></div>
+      </figure>
       <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">Durable Objects</span><span class="tag">R2</span><span class="tag">Server-sent events</span><span class="tag">Rate limiting</span><span class="tag">API design</span></div>
     </div>
     <div class="grid2">
